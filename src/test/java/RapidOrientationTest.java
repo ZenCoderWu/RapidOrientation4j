@@ -19,7 +19,7 @@ public class RapidOrientationTest {
      * @throws Exception
      */
     @Test
-    public void OrientationTest() throws Exception {
+    public void orientationTest() throws Exception {
         RapidOrientation rapidOrientation = new RapidOrientation();
         File file0 = new File("src/test/resources/test_files/img_rot0_demo.jpg");
         OrientationResult orientationResult = rapidOrientation.call(file0.getAbsolutePath());
