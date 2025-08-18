@@ -39,8 +39,10 @@ public class RapidOrientation {
 
         OrtInferConfig config = rapidOrientationConfig.getInferConfig();
         this.inferSession = new OrtInferSession(config);
-
-        this.labels = inferSession.getCharacterList("character");
+        List<String> characterList = inferSession.getCharacterList("character");
+        this.labels = characterList.isEmpty() ? 
+            Arrays.asList("0", "90", "180", "270") : 
+            characterList;
 
         this.preprocess = new Preprocess(3);
 
