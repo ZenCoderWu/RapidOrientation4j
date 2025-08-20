@@ -23,10 +23,10 @@ public class RapidOrientationTest {
         RapidOrientation rapidOrientation = new RapidOrientation();
         File file0 = new File("src/test/resources/test_files/img_rot0_demo.jpg");
         OrientationResult orientationResult = rapidOrientation.call(file0.getAbsolutePath());
-        Assertions.assertEquals(0, orientationResult.getOrientation());
+        Assertions.assertEquals(0, orientationResult.getAngle());
 
         File file180 = new File("src/test/resources/test_files/img_rot180_demo.jpg");
         orientationResult = rapidOrientation.call(file180.getAbsolutePath());
-        Assertions.assertEquals(180, orientationResult.getOrientation());
+        Assertions.assertEquals(180, orientationResult.getAngle());
     }
 }

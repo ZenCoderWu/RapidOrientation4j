@@ -18,11 +18,16 @@ public class OrientationResult {
     /**
      * 识别的角度 0、90、180、270
      */
-    private Integer orientation;
+    private Integer angle;
 
     /**
      * 花费时间（秒）
      */
     private Double elapse;
+
+    /**
+     * 预测分数
+     */
+    private Float score;
 
 }

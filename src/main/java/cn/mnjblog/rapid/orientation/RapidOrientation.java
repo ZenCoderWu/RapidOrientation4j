@@ -40,9 +40,9 @@ public class RapidOrientation {
         OrtInferConfig config = rapidOrientationConfig.getInferConfig();
         this.inferSession = new OrtInferSession(config);
         List<String> characterList = inferSession.getCharacterList("character");
-        this.labels = characterList.isEmpty() ? 
-            Arrays.asList("0", "90", "180", "270") : 
-            characterList;
+        this.labels = characterList.isEmpty() ?
+                Arrays.asList("0", "90", "180", "270") :
+                characterList;
 
         this.preprocess = new Preprocess(3);
 
@@ -72,22 +72,29 @@ public class RapidOrientation {
         float[][] predOutput = (float[][]) predictionOutput[0];
 
         // 获取每个样本的预测索引
-        List<Integer> predIdxs = new ArrayList<>();
+        List<Integer> predIds = new ArrayList<>();
+        List<Float> predScores = new ArrayList<>();
         for (float[] row : predOutput) {
             int maxIndex = argmax(row);
-            predIdxs.add(maxIndex);
+            predIds.add(maxIndex);
+            predScores.add(row[maxIndex]);
         }
 
         // 找到出现次数最多的索引
-        int finalIdx = findMostFrequentIndex(predIdxs);
+        int finalIdx = findMostFrequentIndex(predIds);
 
         // 根据索引获取预测文本
         String predTxt = labels.get(finalIdx);
-
+        // 获取预测分数
+        Float score = predScores.get(finalIdx);
         // 计算耗时（秒）
         double elapse = (System.nanoTime() - startTime) / 1_000_000_000.0;
 
-        return OrientationResult.builder().elapse(elapse).orientation(Integer.parseInt(predTxt)).build();
+        return OrientationResult.builder()
+                .elapse(elapse)
+                .score(score)
+                .angle(Integer.parseInt(predTxt))
+                .build();
     }
 
     /**
